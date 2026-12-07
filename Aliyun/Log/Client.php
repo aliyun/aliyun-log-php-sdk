@@ -226,7 +226,7 @@ class Aliyun_Log_Client {
         }
         
         $headers ['x-log-apiversion'] = SLS_API_VERSION;
-        $headers ['x-log-signaturemethod'] = 'hmac-sha1';
+        $headers ['x-log-signaturemethod'] = 'hmac-sha256';
         if(strlen($credentials->getSecurityToken()) >0)
             $headers ['x-acs-security-token'] = $credentials->getSecurityToken();
         if(is_null($project))$headers ['Host'] = $this->logHost;
