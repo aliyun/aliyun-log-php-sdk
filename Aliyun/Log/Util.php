@@ -51,6 +51,16 @@ class Aliyun_Log_Util {
         $signature = hash_hmac("sha1", $content, $key, true);
         return base64_encode($signature);
     }
+
+    /**
+     * Calculate string $content hmacSHA256 with secret key $key.
+     *
+     * @return string
+     */
+    public static function hmacSHA256($content, $key) {
+        $signature = hash_hmac("sha256", $content, $key, true);
+        return base64_encode($signature);
+    }
     
     /**
      * Change $logGroup to bytes.
@@ -180,7 +190,7 @@ class Aliyun_Log_Util {
         $content .= $headers ['Date'] . "\n";
         $content .= Aliyun_Log_Util::canonicalizedLOGHeaders ( $headers ) . "\n";
         $content .= Aliyun_Log_Util::canonicalizedResource ( $resource, $params );
-        return Aliyun_Log_Util::hmacSHA1 ( $content, $key );
+        return Aliyun_Log_Util::hmacSHA256 ( $content, $key );
     }
 
 }
